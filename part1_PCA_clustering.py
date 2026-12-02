@@ -89,7 +89,7 @@ plt.tight_layout()
 plt.show()
 
 #%% 6. Perform hierarchical clustering (euclidean distance, ward linkage)
-K = 4 # initial number of clusters to try
+K = 3 # initial number of clusters to try
 tree = linkage(PCs, method="ward", metric="euclidean") # customize the method and metric if you choose
 hier_labels = fcluster(tree, t=K, criterion="maxclust") 
 
