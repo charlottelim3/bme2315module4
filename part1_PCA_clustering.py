@@ -2,7 +2,7 @@
 # BME 2315 Fall 2026, Module 4, Part 1: PCA and clustering of TCGA RNA-seq data (example template)
 # How does gene expression from the "Tissue Invasion and Metastasis" hallmark vary across breast invasive carcinoma, lung adenocarcinoma, and lung squamous cell carcinoma?
 
-#%% Import required packages. 'pip install scikit-learn' if you don't have it yet.
+#%% Import required packages
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
@@ -79,6 +79,8 @@ plt.show()
 
 #%% 6. Plot the top 5 positive and top 5 negative PC1 loadings
 loadings = pd.Series(pca.components_[0], index=X.columns).sort_values()
+ax = pd.concat([loadings.head(5), loadings.tail(5)]).plot.barh()
+ax.bar_label(ax.containers[0], fmt="%.3f", label_type="center", fontsize=7)
 pd.concat([loadings.head(5), loadings.tail(5)]).plot.barh()
 plt.xlabel("PC1 loading")
 plt.ylabel("Gene")
