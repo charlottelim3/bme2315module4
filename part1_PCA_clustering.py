@@ -157,7 +157,7 @@ plt.tight_layout()
 plt.show()
 
 #%% Additonal exploration: plot fraction of cancer types in each cluster 
-ct = pd.crosstab(km_labels, metadata[metadata_label], normalize="index")   # each row sums to 1
+ct = pd.crosstab(hier_labels, metadata[metadata_label], normalize="index")   # each row sums to 1
 sns.heatmap(ct, vmin = 0, vmax = 1, cmap="viridis", cbar_kws={"label": "Fraction of cluster"})
 plt.xlabel(metadata_label); plt.ylabel("Cluster")
 plt.show()
