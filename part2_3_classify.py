@@ -227,8 +227,8 @@ print(f"Validation accuracy after tuning:  {final_rf.score(X_val, y_val):.2f}")
 # ======================================================================================================
 
 #%% 8. Load the test data and prepare it exactly like the training data
-test_expression = pd.read_csv("test_expression_log2TPM.csv", index_col=0)
-test_metadata = pd.read_csv("test_metadata.csv", index_col=0)
+test_expression = pd.read_csv("/Users/charlottelim/Library/CloudStorage/OneDrive-UniversityofVirginia/fall ‘26/bme 2315/module 4/test_expression_log2TPM.csv", index_col=0)
+test_metadata = pd.read_csv("/Users/charlottelim/Library/CloudStorage/OneDrive-UniversityofVirginia/fall ‘26/bme 2315/module 4/test_metadata.csv", index_col=0)
 
 X_test = test_expression[genes]             # same genes as the training data
 if CANCERS is not None:
