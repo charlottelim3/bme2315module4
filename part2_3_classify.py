@@ -294,6 +294,12 @@ for i, c in enumerate(class_names):
     plt.tight_layout()
     plt.show()
 
+#%% testing leakage
+
+print(set(X_train.index) & set(X_test.index)) # is empty
+print("cancer_type" in X.columns) # prints false
+# no leakage of data
+
 #%% 8B. Decision tree: test set results
 pred_tree = final_tree.predict(X_test)
 test_scores_tree = pd.Series({
